@@ -7,7 +7,9 @@ regression workflows. A local Streamlit dashboard presents the results and
 predicts a sample input using the best saved model.
 
 ## Run the project
-
+<p align="center">
+  <img src="Dashboard.png" alt="Student Performance Prediction Dashboard" width="100%">
+</p>
 Use Python 3.10 or later and Java 17 or later. From the project root, install
 the dependencies:
 
