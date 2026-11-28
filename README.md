@@ -1,15 +1,15 @@
 # Student-Performance-Prediction
  A PySpark-based Student Performance Prediction project using Linear Regression, Random Forest, and Gradient Boosting. Features an interactive Streamlit dashboard with model comparison, dataset overview, and student performance predictions.
- 
+ <p align="center">
+  <img src="Dashboard.png" alt="Student Performance Prediction Dashboard" width="100%">
+</p>
 This project uses PySpark to predict the `Performance Index` from five student
 features. Its notebooks document the exploration, preprocessing, and three
 regression workflows. A local Streamlit dashboard presents the results and
 predicts a sample input using the best saved model.
 
 ## Run the project
-<p align="center">
-  <img src="Dashboard.png" alt="Student Performance Prediction Dashboard" width="100%">
-</p>
+
 Use Python 3.10 or later and Java 17 or later. From the project root, install
 the dependencies:
 
