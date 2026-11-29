@@ -37,6 +37,22 @@ between Dashboard, Predict Performance, Model Comparison, and About. The
 prediction page uses the saved model with the lowest measured RMSE. The
 dashboard does not train models automatically.
 
+## Deploy on Streamlit Community Cloud
+
+The repository includes `requirements.txt` for Python dependencies and
+`packages.txt` for the Java 17 runtime required by PySpark. To deploy:
+
+1. Push the project files, including `app.py`, `src/`, `models/`, `data/`,
+   `results/`, `requirements.txt`, and `packages.txt`, to GitHub.
+2. In [Streamlit Community Cloud](https://share.streamlit.io/), select **Create
+   app** and choose this repository, the `main` branch, and `app.py` as the
+   entry point.
+3. Deploy the app. After changing deployment files in GitHub, push the changes
+   and reboot the app from its Community Cloud settings.
+
+The app loads the saved models and evaluation CSV from the repository. It does
+not retrain models when the app starts or when a prediction is requested.
+
 ## Project outputs
 
 - `data/train_data.parquet` and `data/test_data.parquet`: prepared 80/20 split.

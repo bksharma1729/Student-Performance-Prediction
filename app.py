@@ -1,11 +1,14 @@
 """Presentation dashboard for student performance model results."""
 import os
-
-os.environ.setdefault(
-    "JAVA_HOME",
-    "/usr/lib/jvm/java-17-openjdk-amd64"
-)
+import shutil
+import sys
 from pathlib import Path
+
+java_home = os.environ.get("JAVA_HOME")
+if not java_home or not (Path(java_home) / "bin" / "java").is_file():
+    java_executable = shutil.which("java")
+    if java_executable:
+        os.environ["JAVA_HOME"] = str(Path(java_executable).resolve().parent.parent)
 
 import pandas as pd
 import streamlit as st
@@ -44,8 +47,10 @@ def get_spark():
     spark = (
         SparkSession.builder
         .appName("Student Performance Prediction")
-        .master("local[*]")
+        .master("local[2]")
         .config("spark.ui.enabled", "false")
+        .config("spark.pyspark.python", sys.executable)
+        .config("spark.pyspark.driver.python", sys.executable)
         .getOrCreate()
     )
     return spark
