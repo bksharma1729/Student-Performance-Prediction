@@ -1,5 +1,10 @@
 """Presentation dashboard for student performance model results."""
+import os
 
+os.environ.setdefault(
+    "JAVA_HOME",
+    "/usr/lib/jvm/java-17-openjdk-amd64"
+)
 from pathlib import Path
 
 import pandas as pd
@@ -35,13 +40,15 @@ st.set_page_config(
 
 
 @st.cache_resource
-def get_spark() -> SparkSession:
-    """Create one Spark session for this Streamlit process."""
-    return (
-        SparkSession.builder.appName("StudentPerformanceDashboard")
+def get_spark():
+    spark = (
+        SparkSession.builder
+        .appName("Student Performance Prediction")
+        .master("local[*]")
         .config("spark.ui.enabled", "false")
         .getOrCreate()
     )
+    return spark
 
 
 @st.cache_data
