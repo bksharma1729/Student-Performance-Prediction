@@ -40,7 +40,8 @@ dashboard does not train models automatically.
 ## Deploy on Streamlit Community Cloud
 
 The repository includes `requirements.txt` for Python dependencies and
-`packages.txt` for the Java 17 runtime required by PySpark. To deploy:
+`packages.txt` for the Java 21 runtime required by PySpark on the current
+Streamlit Community Cloud Debian image. To deploy:
 
 1. Push the project files, including `app.py`, `src/`, `models/`, `data/`,
    `results/`, `requirements.txt`, and `packages.txt`, to GitHub.
